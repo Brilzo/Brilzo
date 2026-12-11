@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRILZO - www.brilzo.in</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0A193C;color:#fff;text-align:center;-webkit-user-select:none;user-select:none;padding-bottom:70px}
+header{padding:20px;border-bottom:3px solid #D4AF37}
+.logo{font-size:48px;color:#D4AF37;font-weight:900;letter-spacing:3px}
+.tag{font-size:18px;margin-top:5px}.gold{color:#D4AF37}
+.hero{padding:30px 15px}.hero h1{font-size:32px;line-height:1.3}.hero p{margin-top:10px;color:#ddd}
+.courses{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:20px}
+.card{background:#fff;color:#0A193C;width:160px;padding:20px 10px;border-radius:15px;border:2px solid #D4AF37;cursor:pointer}
+.btn{display:inline-block;background:#D4AF37;color:#0A193C;padding:12px 25px;border-radius:25px;font-weight:bold;text-decoration:none;margin:10px;cursor:pointer;border:none}
+.form{background:#fff;color:#222;max-width:420px;margin:20px auto;padding:20px;border-radius:15px;text-align:left}
+.form h2{color:#0A193C;text-align:center}.form input,.form select{width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px}
+.form button{width:100%;padding:13px;background:#0A193C;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+.pay{background:#102a5e;margin:20px;padding:20px;border:1px solid #D4AF37;border-radius:15px}
+footer{padding:20px;font-size:14px;color:#ccc;border-top:1px solid #D4AF37}
+.success{background:#e6ffe6;border:2px solid green;color:green;padding:15px;border-radius:10px;text-align:center;display:none;margin-top:10px}
+.hidden{display:none}
+.dash{background:#fff;color:#222;max-width:520px;margin:20px auto;padding:18px;border-radius:15px;text-align:left}
+.progress{height:12px;background:#eee;border-radius:20px;overflow:hidden;margin:8px 0}.progress div{height:100%;background:#D4AF37;width:0%}
+.subject{background:#F0F2FF;border-radius:12px;padding:12px;margin:10px 0}
+.topicRow{background:#fff;border:1px solid #ddd;border-radius:10px;padding:11px;margin:7px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.subRow{background:#fff;border:1px solid #D4AF37;border-radius:10px;padding:11px;margin:7px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.practiceBtn{background:#D4AF37;color:#0A193C;border:none;padding:8px 14px;border-radius:20px;font-weight:800;cursor:pointer;white-space:nowrap}
+.q{background:#f9f9f9;border:1px solid #ddd;padding:12px;border-radius:10px;margin:10px 0;text-align:left}
+.opt{padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+.opt.correct{background:#D4EDDA;border-color:green;color:green;font-weight:700}.opt.wrong{background:#F8D7DA;border-color:red;color:red;font-weight:700}
+.exp{display:none;background:#FFF8D6;padding:9px;border-radius:8px;font-size:14px;margin-top:8px}
+.badge{background:#0A193C;color:#D4AF37;padding:4px 9px;border-radius:20px;font-size:11px}
+.watermark{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);font-size:28px;color:rgba(255,255,255,0.08);pointer-events:none;z-index:9999;white-space:nowrap;font-weight:900}
+.blur-all{filter:blur(15px)}
+.team-section{padding:30px 15px;max-width:900px;margin:0 auto}.team-section h2{font-size:30px;color:#D4AF37;margin-bottom:8px}.team-section p{color:#ddd;font-size:14px;margin-bottom:20px}
+.team-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.team-card{background:#fff;color:#0A193C;width:210px;border-radius:16px;overflow:hidden;border:2px solid #D4AF37;text-align:center;padding-bottom:14px}
+.team-card img{width:100%;height:220px;object-fit:cover;background:#eee}.team-card h3{font-size:18px;margin:12px 8px 4px}.team-card p{font-size:12.5px;color:#444;line-height:1.5;margin:0 10px}
+.dashTop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.circle{width:90px;height:90px;border-radius:50%;background:conic-gradient(#D4AF37 0%, #D4AF37 var(--p,0%), #eee var(--p,0%));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.circleInner{width:68px;height:68px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0A193C;border-top:2px solid #D4AF37;display:flex;justify-content:space-around;padding:10px 0;z-index:100}
+.bottomNav button{background:none;border:none;color:#fff;font-size:13px;cursor:pointer}.bottomNav button.active{color:#D4AF37;font-weight:800}
+.courseGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.courseBig{background:#0A193C;color:#fff;border-radius:14px;padding:16px;text-align:left;cursor:pointer}.courseBig small{color:#D4AF37}
+.lockBox{background:#fff;color:#222;max-width:520px;margin:20px auto;padding:22px;border-radius:15px;border:3px solid #D4AF37}
+.explainBox{background:#FFF8D6;border:1px solid #D4AF37;border-radius:12px;padding:14px;margin:10px 0;line-height:1.7;font-size:14px}
+@media(max-width:600px){.team-card{width:48%}.team-card img{height:180px}.logo{font-size:38px}.hero h1{font-size:26px}}
+</style>
+</head>
+<body oncontextmenu="return false">
+<div class="watermark" id="watermark">BRILZO • STUDENT ONLY</div>
+<div id="firstPage">
+<header><div class="logo">BRILZO</div><div class="tag">www.brilzo.in | <span class="gold">Selection Is Not Luck, It's Brilzo</span></div></header>
+<div class="hero"><img src="Crest.jpg" style="width:170px;height:170px;border-radius:50%;border:3px solid #D4AF37;background:#fff;object-fit:cover;"><h1>Selection Is Not Luck,<br>It's Brilzo</h1><p>Thanks for choosing Brilzo</p><a class="btn" href="#enroll">Enroll Now</a><a class="btn" href="#loginBox">Login - Gmail OTP</a><a class="btn" href="https://wa.me/917571045102">WhatsApp - 7571045102</a></div>
+<h2 class="gold">Our Courses</h2>
+<div class="courses">
+<div class="card" onclick="needLogin('NEET')"><h3>NEET</h3><p style="font-size:12px">Bio 360 • Chem 180 • Phy 180</p></div>
+<div class="card" onclick="needLogin('CLAT')"><h3>CLAT</h3><p style="font-size:12px">5 Subjects</p></div>
+<div class="card" style="opacity:.65" onclick="comingSoon('GOV EXAM')"><h3>GOV EXAM</h3><p style="font-size:12px">PCS • IAS</p><p style="font-size:12px;color:#b00;font-weight:800">COMING SOON</p></div>
+<div class="card" style="opacity:.65" onclick="comingSoon('TEACHING')"><h3>TEACHING</h3><p style="font-size:12px">UPTET • CTET</p><p style="font-size:12px;color:#b00;font-weight:800">COMING SOON</p></div>
+</div>
+<div class="team-section"><h2>Meet Our Team</h2><p>Real Achievers • Real Guidance • Equality For All</p>
+<div class="team-row"><div class="team-card"><img src="srushti.jpg"><h3>Srushti Pawar</h3><p>MBBS - Terna Medical College, Navi Mumbai<br>NTSE Cracked</p></div><div class="team-card"><img src="kratika.jpg"><h3>Kratika Kasera</h3><p>MBBS - Chirayu Medical College, Bhopal</p></div></div>
+<div class="team-row"><div class="team-card"><img src="arpit.png"><h3>Arpit Singhal</h3><p>MBBS Intern - BSAMCH, Delhi<br>NEET 2021 | JEE Mains & Advance 2021</p></div><div class="team-card"><img src="amritendu.png"><h3>Amritendu Dwivedi</h3><p>NEET 2024 (Q)<br>UPCATET Rank 82 | DUVASU Rank 07<br>Civil Services (In Focus)</p></div><div class="team-card"><img src="ratnakar.png"><h3>Ratnakar Mishra</h3><p>MBBS - GSVM, Kanpur<br>NEET - 686</p></div></div>
+<div class="team-row"><div class="team-card"><img src="aditya.jpg"><h3>Aditya Vikram</h3><p>Govt. Servant<br>Income Tax Dept.</p></div><div class="team-card"><img src="uttkarsh.jpg"><h3>Uttkarsh Verma</h3><p>CLAT 2021 - Lucknow<br>Civil Services Preparation - Prayagraj</p></div></div>
+</div>
+<div class="form" id="loginBox"><h2>🔐 Login - Gmail OTP (Free)</h2><p style="font-size:13px;text-align:center">Enter the same Gmail you used during Enrollment</p><label>Gmail</label><input type="email" id="loginEmail" placeholder="example@gmail.com"><button onclick="sendOTP()">Send OTP to Gmail →</button><div id="otpArea" class="hidden"><label style="margin-top:10px">Enter the 6 Digit Code received on Gmail</label><input type="text" id="otpCode" placeholder="123456"><button onclick="verifyOTP()" style="background:#D4AF37;color:#0A193C">Verify OTP & Open Dashboard →</button></div><p style="font-size:12px;text-align:center;margin-top:8px">Also check Spam / Promotions folder for OTP</p></div>
+<div class="form" id="enroll"><h2>Enroll Now - Admission Open - ₹99 Only</h2><label>1. Name</label><input type="text" id="name" placeholder="Enter Your Name"><label>2. Mobile Number</label><input type="tel" id="phone" placeholder="10 Digit Mobile Number"><label>3. Gmail (OTP will be sent here)</label><input type="email" id="email" placeholder="example@gmail.com"><label>4. Choose Course</label><select id="course"><option>NEET</option><option>CLAT</option><option>GOV EXAM</option><option>TEACHING</option></select><label>5. City</label><input type="text" id="city" placeholder="Lucknow / Hata / Anywhere"><button onclick="enroll()">Enroll Now - ₹99</button><div class="success" id="successBox"><b>✅ Enrollment Successful!</b><br>Thanks for choosing Brilzo.<br>Now Login above with your Gmail and OTP to open the Dashboard.</div></div>
+<div class="pay"><h2 class="gold">Payment - ₹99 Only</h2><p style="margin:10px 0">Pay to - <b>Amritendu Dwivedi</b> | Lucknow<br><b>Amount: ₹99</b></p><img src="Qr.jpg" style="width:220px;background:#fff;padding:10px;border-radius:12px"><p style="margin-top:12px">Step: Scan QR → Pay ₹99 → Send Screenshot on WhatsApp</p><a class="btn" href="https://wa.me/917571045102?text=Hi%20Brilzo%2C%20I%20Want%20To%20Enroll">Send Screenshot on WhatsApp</a><p style="font-size:13px;margin-top:10px">🔒 100% Safe & Secure | Your Data Is Protected</p></div>
+<footer><b>BRILZO - www.brilzo.in</b><br>WhatsApp: 7571045102 | Instagram: @brilzo_selectionforsure<br>Thanks for choosing Brilzo</footer>
+</div>
+<div id="dashPage" class="hidden">
+<div style="padding:15px"><div class="logo" style="font-size:32px">BRILZO</div><p>www.brilzo.in</p></div>
+<div id="trialBanner" class="dash" style="background:#FFF8D6;border:2px solid #D4AF37"><b>🎉 FREE Trial - 3 Times Free</b><br><span style="font-size:13px">Check the complete Dashboard 3 Times for FREE. From 4th time, ₹99 Payment will be required.</span></div>
+<div class="dash">
+<div class="dashTop"><div><h2>Hi, <span id="showName">Student</span> 👋</h2><p style="font-size:13px"><span class="badge" id="showExam">NEET</span> <span id="showEmail"></span></p><p style="margin-top:10px;font-size:13px">Accuracy: <b><span id="accText">0%</span></b><br>Approx Marks: <b><span id="scoreText">0 / 720</span></b></p></div>
+<div class="circle" id="accCircle" style="--p:0%"><div class="circleInner"><b id="accCircleText">0%</b><span style="font-size:10px">Accuracy</span></div></div></div>
+<div class="progress"><div id="progBar"></div></div><p style="font-size:13px" id="reportLine">No Topic completed yet.</p>
+<div class="courseGrid">
+<div class="courseBig" onclick="openCourse('NEET')"><small>NEET</small><h3>Biology + Physics + Chemistry</h3><p style="font-size:12px">720 Marks • Click to Learn</p></div>
+<div class="courseBig" onclick="openCourse('CLAT')"><small>CLAT</small><h3>Legal + English + GK</h3><p style="font-size:12px">120 Marks • Click to Learn</p></div>
+<div class="courseBig" style="opacity:.6" onclick="comingSoon('GOV EXAM')"><small>GOV EXAM</small><h3>PCS • IAS</h3><p style="font-size:12px">COMING SOON</p></div>
+<div class="courseBig" style="opacity:.6" onclick="comingSoon('TEACHING')"><small>TEACHING</small><h3>UPTET • CTET</h3><p style="font-size:12px">COMING SOON</p></div>
+</div>
+<button onclick="logout()" style="width:100%;padding:12px;background:#0A193C;color:#fff;border:none;border-radius:8px;margin-top:14px">Logout</button>
+</div>
+<div class="dash" id="courseBox"></div><div class="dash hidden" id="topicBox"></div><div class="dash hidden" id="subTopicBox"></div>
+</div>
+<div id="payLockPage" class="hidden">
+<div style="padding:15px"><div class="logo" style="font-size:32px">BRILZO</div></div>
+<div class="lockBox"><h2>🔒 Free Trial Ended!</h2><p style="margin:10px 0">You have already used your 3 FREE Trials.<br>To continue, please complete <b>₹99 Payment</b>.</p>
+<p><b>Pay to - Amritendu Dwivedi | ₹99</b></p><img src="Qr.jpg" style="width:200px;background:#fff;padding:10px;border-radius:12px;margin:10px 0">
+<p style="font-size:13px">Step: Scan QR → Pay ₹99 → Enter UTR Number</p>
+<label style="display:block;text-align:left;margin-top:10px">UTR / Transaction ID</label><input id="utrInput" placeholder="Enter UTR Number" style="width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px">
+<button onclick="unlockWithUTR()" style="width:100%;padding:13px;background:#D4AF37;border:none;border-radius:8px;font-weight:800">Payment Done - Unlock Dashboard →</button>
+<a href="https://wa.me/917571045102?text=Hi%20Brilzo%2C%20I%20Have%20Completed%20Payment" style="display:block;margin-top:10px;color:#0A193C;font-weight:700">Send Screenshot on WhatsApp</a>
+</div>
+</div>
+<div class="bottomNav"><button class="active" onclick="goHome(this)">🏠<br>Home</button><button onclick="goLearn(this)">📚<br>Learn</button><button onclick="goPractice(this)">✍️<br>Practice</button><button onclick="goProfile(this)">👤<br>Profile</button></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://nmmbrthatoexwruyzddd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_GwcRRCZNQykNXXnsbU7WUw_9OwN-Gj3";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+document.addEventListener('copy',e=>{e.preventDefault(); alert('Copy is Disabled - BRILZO Content Protected');});
+document.addEventListener('keydown',e=>{ if(e.key==='PrintScreen' || (e.ctrlKey && (e.key==='p'||e.key==='s'||e.key==='u'))){ e.preventDefault(); alert('Screenshot / Save is Disabled'); }});
+document.addEventListener('visibilitychange',()=>{ if(document.hidden){ document.body.classList.add('blur-all'); } else { setTimeout(()=>document.body.classList.remove('blur-all'),500); }});
+function comingSoon(c){ alert(c+" - COMING SOON! Currently only NEET and CLAT are live."); }
+function goHome(el){ document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.remove('active')); el.classList.add('active'); window.scrollTo(0,0); }
+function goLearn(el){ goHome(el); document.getElementById('courseBox').scrollIntoView({behavior:'smooth'}); }
+function goPractice(el){ goHome(el); if(checkPayLock()) return; document.getElementById('courseBox').scrollIntoView({behavior:'smooth'}); }
+function goProfile(el){ goHome(el); window.scrollTo(0,0); }
+function getVisitCount(email){ return parseInt(localStorage.getItem('brilzo_visits_'+email)||'0'); }
+function setVisitCount(email,n){ localStorage.setItem('brilzo_visits_'+email,n); }
+function isPaid(email){ return localStorage.getItem('brilzo_paid_'+email)==='yes'; }
+function checkPayLock(){
+let em=document.getElementById('showEmail').innerText||document.getElementById('loginEmail').value;
+if(!em) return false; if(isPaid(em)) return false;
+let visits=getVisitCount(em); if(visits>=4){ document.getElementById('dashPage').classList.add('hidden'); document.getElementById('payLockPage').classList.remove('hidden'); return true; } return false;
+}
+function unlockWithUTR(){
+let utr=document.getElementById('utrInput').value.trim(); let em=document.getElementById('loginEmail').value.trim();
+if(!utr){ alert("Please enter UTR Number first"); return; }
+localStorage.setItem('brilzo_paid_'+em,'yes'); localStorage.setItem('brilzo_utr_'+em,utr);
+alert("Payment Received! Dashboard Unlocked ✅");
+document.getElementById('payLockPage').classList.add('hidden'); document.getElementById('dashPage').classList.remove('hidden');
+}
+async function enroll(){let n=document.getElementById('name').value.trim();let p=document.getElementById('phone').value.trim();let em=document.getElementById('email').value.trim();let c=document.getElementById('course').value;let city=document.getElementById('city').value.trim();if(!n||!p||!em||!city){alert("Please fill all details - Gmail also");return;}const {error}=await supabaseClient.from("enrollments").insert([{name:n,phone:p,course:c,city:city,email:em}]);if(error){alert("Error: "+error.message);return;}document.getElementById('successBox').style.display='block';}
+async function sendOTP(){
+let em=document.getElementById('loginEmail').value.trim();if(!em){alert("Please enter Gmail first");return;}
+const {error}=await supabaseClient.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:window.location.origin}});
+if(error){
+if(error.message.toLowerCase().includes("rate limit")){alert("⚠️ Rate Limit: You have requested OTP multiple times. Please wait for 1 Hour, then try once. Or use another Gmail.");}
+else{alert("OTP Error: "+error.message);}return;}
+document.getElementById('otpArea').classList.remove('hidden');alert("OTP Sent to Gmail! Please wait for 2 Minutes. Also check Spam / Promotions folder. Do not press Send repeatedly.");
+}
+async function verifyOTP(){
+let em=document.getElementById('loginEmail').value.trim();let code=document.getElementById('otpCode').value.trim();if(!code){alert("Please enter OTP");return;}
+const {data,error}=await supabaseClient.auth.verifyOtp({email:em,token:code,type:'email'});
+if(error){if(error.message.toLowerCase().includes("expired")){alert("OTP Expired. Please request a new OTP.");}else{alert("Incorrect OTP: "+error.message);}return;}
+let {data:enrollData}=await supabaseClient.from("enrollments").select("*").eq("email",em).limit(1);
+let studentName=enrollData&&enrollData.length>0?enrollData[0].name:"Student";let studentCourse=enrollData&&enrollData.length>0?enrollData[0].course:"NEET";
+if(studentCourse==="GOV EXAM"||studentCourse==="TEACHING"){alert(studentCourse+" COMING SOON, Please choose NEET / CLAT.");return;}
+let visits=getVisitCount(em)+1; setVisitCount(em,visits);
+document.getElementById('showName').innerText=studentName;document.getElementById('showExam').innerText=studentCourse;document.getElementById('showEmail').innerText=em;document.getElementById('watermark').innerText="BRILZO • "+studentName+" • "+em;
+if(!isPaid(em) && visits>=4){ document.getElementById('firstPage').classList.add('hidden'); document.getElementById('payLockPage').classList.remove('hidden'); alert("Free Trial Ended! Please complete ₹99 Payment to open Dashboard."); return; }
+if(visits<=3){ document.getElementById('trialBanner').classList.remove('hidden'); } else { document.getElementById('trialBanner').classList.add('hidden'); }
+document.getElementById('firstPage').classList.add('hidden');document.getElementById('dashPage').classList.remove('hidden');openCourse(studentCourse);window.scrollTo(0,0);
+}
+function needLogin(c){if(c==="GOV EXAM"||c==="TEACHING"){comingSoon(c);return;}alert("Please Login with Gmail OTP first, then "+c+" will open");document.getElementById('loginBox').scrollIntoView({behavior:'smooth'});}
+async function logout(){await supabaseClient.auth.signOut();location.reload();}
+const SYLLABUS={
+"NEET":{
+"Biology - 360 Marks":{
+"Biological Classification":["Taxonomy - 5 Kingdom System","Monera - Bacteria & Mycoplasma","Protista - Algae & Protozoa","Fungi - Structure & Reproduction","Viruses, Viroids & Lichens","Plant Kingdom - Algae to Angiosperms"],
+"Cell - The Unit of Life":["Cell Theory & Cell Types","Cell Envelope & Organelles","Nucleus & Chromosomes","Cell Division - Mitosis","Cell Division - Meiosis"],
+"Human Reproduction":["Male Reproductive System","Female Reproductive System","Gametogenesis","Fertilization & Implantation","Pregnancy & Lactation"],
+"Principles of Inheritance":["Mendel Laws","Monohybrid & Dihybrid Cross","Sex Determination","Genetic Disorders"]
+},
+"Chemistry - 180 Marks":{
+"Mole Concept":["Mole & Molar Mass","Stoichiometry","Limiting Reagent"],
+"Chemical Bonding":["Ionic & Covalent Bond","VSEPR Theory","Hybridisation","Molecular Orbital Theory"],
+"GOC":["IUPAC Nomenclature","Isomerism","Resonance & Inductive Effect"]
+},
+"Physics - 180 Marks":{
+"Motion":["Distance & Displacement","Velocity & Acceleration","Equations of Motion","Graph Based Questions"],
+"Optics":["Reflection & Refraction","Lens & Mirror","Total Internal Reflection","Optical Instruments"],
+"Current Electricity":["Ohm's Law","Series & Parallel","Wheatstone Bridge","Potentiometer"]
+}
+},
+"CLAT":{
+"Legal Reasoning - 32 Qs":{
+"Constitution - Fundamental Rights":["Article 12-35 - Fundamental Rights","Article 19 - Freedom","Article 21 - Life & Liberty"],
+"Contracts":["Offer & Acceptance","Consideration","Breach of Contract"],
+"Torts":["Negligence","Defamation","Strict Liability"]
+},
+"English - 24 Qs":{
+"Reading Comprehension":["Passage - Main Idea","Inference Based Qs","Vocabulary in Context"],
+"Grammar":["Tenses","Active Passive","Error Spotting"]
+},
+"Logical Reasoning - 24 Qs":{
+"Syllogism":["All - Some - No Pattern","Venn Diagram"],
+"Blood Relation":["Family Tree","Coded Relation"]
+}
+}
+};
+const WEIGHTAGE={"NEET":720,"CLAT":120};
+let total=0, correct=0, coveredWeightage=0, currentCourse="NEET", currentTopic="", currentSub="";
+function openCourse(c){
+if(c==="GOV EXAM"||c==="TEACHING"){comingSoon(c);return;}
+if(checkPayLock()) return; currentCourse=c;
+let html=`<h2>${c} - Syllabus</h2><p style="font-size:13px">Subject → Topic → Sub-Topic → Explanation + Practice Now (40 Qs)</p>`;
+for(let subj in SYLLABUS[c]){ html+=`<div class="subject"><h3>${subj}</h3>`; for(let topic in SYLLABUS[c][subj]){ html+=`<div class="topicRow" onclick="openTopic('${subj}','${topic}')"><span>${topic} →</span><span>▶</span></div>`; } html+=`</div>`; }
+document.getElementById('courseBox').innerHTML=html;
+document.getElementById('topicBox').classList.add('hidden'); document.getElementById('subTopicBox').classList.add('hidden');
+}
+function openTopic(subj,topic){
+if(checkPayLock()) return; currentTopic=topic;
+let subs=SYLLABUS[currentCourse][subj][topic];
+let html=`<h2>${topic}</h2><p style="font-size:13px">${subj} • Sub-Topics - Click on any one</p>`;
+subs.forEach(s=>{ html+=`<div class="subRow" onclick="openSubTopic('${s.replace(/'/g,"")}')"><span>${s} →</span><button class="practiceBtn" onclick="event.stopPropagation();openSubTopic('${s.replace(/'/g,"")}')">Open →</button></div>`; });
+document.getElementById('topicBox').innerHTML=html; document.getElementById('topicBox').classList.remove('hidden');
+document.getElementById('subTopicBox').classList.add('hidden');
+document.getElementById('topicBox').scrollIntoView({behavior:'smooth'});
+}
+function openSubTopic(sub){
+if(checkPayLock()) return; currentSub=sub;
+document.getElementById('subTopicBox').classList.remove('hidden');
+document.getElementById('subTopicBox').innerHTML=`
+<h2>${sub}</h2><span class="badge">Topic: ${currentTopic} • Sub-Topic: ${sub}</span>
+<div class="explainBox"><b>📖 Proper Explanation - ${sub}</b><br><br>
+<b>1. Definition:</b> Basic concept of ${sub} - Understand from NCERT line.<br>
+<b>2. Key Points:</b> Most repeated point in PYQ - Remember this.<br>
+<b>3. Trick:</b> How to identify in Exam - Remember Trick + Diagram.<br>
+<b>4. FAQ Doubt:</b> Students get most confused here - Read this point again.<br><br>
+<i>Your Full Notes / Explanation will appear here.</i></div>
+<button onclick="openPractice('${sub.replace(/'/g,"")}')" style="width:100%;padding:14px;background:#D4AF37;border:none;border-radius:10px;font-weight:800;margin-top:6px">Practice Now → 40 Questions (PYQ + FAQ Mixed)</button>
+<div id="practiceArea"></div>`;
+document.getElementById('subTopicBox').scrollIntoView({behavior:'smooth'});
+}
+function makeQuestions(sub){
+let arr=[]; for(let i=1;i<=40;i++){ let type=i%2===0?"PYQ":"FAQ"; let ans=i%3; arr.push({q:`[${type} ${i}] ${sub} - Question ${i}?`,opts:[`Option A - ${sub} Concept ${i}`,`Option B - Trick ${i}`,`Option C - NCERT Line ${i}`],ans:ans,exp:`✅ Explanation Q${i}: This point of ${sub} is repeated in ${type}.`}); } return arr;
+}
+function openPractice(sub){
+if(checkPayLock()) return;
+let qs=makeQuestions(sub);
+let qHtml=qs.map((item,i)=>`<div class="q"><b>Q${i+1}. ${item.q}</b>${item.opts.map((o,j)=>`<div class="opt" onclick="check(this,${j===item.ans},this.parentElement)">${String.fromCharCode(65+j)}) ${o}</div>`).join('')}<div class="exp">${item.exp}</div></div>`).join('');
+document.getElementById('practiceArea').innerHTML=`<h3 style="margin-top:14px">Practice - ${sub} - 40 Questions</h3>${qHtml}<button onclick="finishTopic('${sub.replace(/'/g,"")}')" style="width:100%;padding:13px;background:#0A193C;color:#fff;border:none;border-radius:10px;font-weight:800">Finish & See Report</button>`;
+document.getElementById('practiceArea').scrollIntoView({behavior:'smooth'});
+}
+function check(el,ok,parent){if(parent.dataset.done) return;parent.dataset.done=1;total++;if(ok){el.classList.add('correct');correct++;}else el.classList.add('wrong');parent.querySelector('.exp').style.display='block';}
+function finishTopic(sub){
+let perTopicWeight = currentCourse==="NEET" ? 5 : 2;
+coveredWeightage += perTopicWeight;
+let acc=total?Math.round(correct/total*100):0;
+let approx=Math.round(acc/100*coveredWeightage);
+let totalMarks=WEIGHTAGE[currentCourse]||720;
+document.getElementById('accText').innerText=acc+'%';
+document.getElementById('accCircleText').innerText=acc+'%';
+document.getElementById('accCircle').style.setProperty('--p',acc+'%');
+document.getElementById('scoreText').innerText=approx+' / '+totalMarks;
+document.getElementById('progBar').style.width=Math.min(100,Math.round(coveredWeightage/totalMarks*100))+'%';
+document.getElementById('reportLine').innerText=`Covered: ${coveredWeightage} Marks Weightage | Accuracy ${acc}% | Approx Score ${approx}/${totalMarks} | Sub-Topic: ${sub} Completed ✅`;
+alert(`Sub-Topic Completed ✅\nAccuracy ${acc}%\nCovered Weightage ${coveredWeightage} Marks\nApprox Score ${approx}/${totalMarks}`);
+window.scrollTo(0,0);
+}
+function finish(){finishTopic(currentSub);}
+</script>
+</body>
+</html>
